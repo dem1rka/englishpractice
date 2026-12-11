@@ -1,0 +1,6 @@
+{
+  "scanned": "2026-12-10",
+  "findings": {"workspace": "Empty D:/english; no project, design system, or existing imagery."},
+  "preserve": [],
+  "introduce": ["React", "Arcade", "original game scenes", "light and dark modes"]
+}

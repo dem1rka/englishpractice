@@ -1,0 +1,83 @@
+/* Hallmark: Wordport shell, typeset venue register, locked typography. */
+/* Critique: make a signed booking feel permanent through its record and occupied venue. */
+/* Hallmark · waive 72 · measured baseline stage padding in Chromium · the landmark game stage retains the approved Wordport spacing */
+:root {
+  --permit-paper: #f0dfbe;
+  --permit-ink: #322619;
+  --permit-rule: #987b56;
+}
+.permit-docket { display: grid; gap: var(--space-md); min-width: 0; }
+.permit-register {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  background: var(--permit-ink);
+  color: var(--permit-paper);
+  border: 1px solid var(--permit-rule);
+  border-radius: var(--radius-control);
+}
+.permit-venue { min-width: 0; padding: var(--space-sm); display: grid; align-content: start; gap: var(--space-2xs); }
+.permit-venue + .permit-venue { border-inline-start: 1px solid var(--permit-rule); }
+.permit-venue > span, .permit-rider-heading > strong { display: inline-flex; align-items: center; gap: var(--space-2xs); }
+.permit-venue ul { list-style: none; margin: 0; padding: 0; font-size: var(--text-sm); }
+.permit-venue ul li { animation: permit-sign .25s ease-out both; }
+@keyframes permit-sign { from { transform: translateY(-3px); opacity: .5; } to { transform: none; opacity: 1; } }
+
+.permit-rider {
+  display: grid;
+  gap: var(--space-xs);
+  padding: var(--space-sm);
+  background: var(--permit-paper);
+  color: var(--permit-ink);
+  border: 1px solid var(--permit-rule);
+  border-radius: var(--radius-control);
+}
+.permit-rider p:not(.permit-clause), .permit-history { font-size: var(--text-sm); }
+.permit-rider-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-xs); }
+.permit-rider .port-control {
+  color: var(--permit-ink);
+  background: var(--permit-paper);
+  border-color: var(--permit-rule);
+}
+.permit-rider button:focus-visible, .permit-rider select:focus-visible, .permit-history summary:focus-visible {
+  outline: 2px solid var(--permit-ink);
+  outline-offset: 2px;
+}
+.permit-clause {
+  padding: var(--space-xs) 0;
+  border-block: 1px solid var(--permit-rule);
+  font-size: var(--text-md);
+  font-weight: 740;
+}
+.permit-phrases { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(146px,100%),1fr)); gap: var(--space-xs); }
+.permit-phrases label { display: grid; min-width: 0; gap: var(--space-2xs); font-size: var(--text-sm); }
+.permit-docket select {
+  min-width: 0;
+  max-width: 100%;
+  min-height: 44px;
+  padding-inline: var(--space-2xs);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  border: 1px solid var(--color-control-rule);
+  border-radius: var(--radius-control);
+  font: inherit;
+  font-size: var(--text-sm);
+}
+.permit-rider select { color: var(--permit-ink); background: var(--permit-paper); border-color: var(--permit-rule); }
+.permit-docket select:active { border-color: var(--color-accent); }
+.permit-pending ul, .permit-sealed ul { list-style: none; padding: 0; margin: 0 0 var(--space-sm); }
+.permit-pending li, .permit-sealed li { padding: var(--space-xs) 0; border-block-start: 1px solid var(--color-rule); }
+.permit-pending li { display: grid; gap: var(--space-xs); align-items: start; grid-template-columns: minmax(0,1.4fr) minmax(0,.65fr) minmax(0,1fr); }
+.permit-pending li > div:first-child { display: grid; }
+.permit-pending li > div:first-child span, .permit-estimate details, .permit-sealed p { font-size: var(--text-sm); color: var(--color-muted); }
+.permit-estimate strong { color: var(--color-ink); font-size: var(--text-sm); }
+.permit-estimate summary, .permit-sealed summary, .permit-history summary { cursor: pointer; }
+.permit-sealed summary svg, .permit-sealed h3 svg { display: inline; vertical-align: middle; }
+.permit-sealed li { animation: permit-sign .25s ease-out both; }
+.permit-sealed [data-permit=grant] summary { font-weight: 740; }
+@media (max-width: 34rem) {
+  .permit-pending li { grid-template-columns: minmax(0,1fr) auto; }
+  .permit-estimate { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .permit-docket * { animation: none !important; }
+}

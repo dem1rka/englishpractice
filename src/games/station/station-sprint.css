@@ -1,0 +1,63 @@
+
+/* Hallmark: Wordport Night Dispatch, a live station within the approved mission frame. */
+/* Critique: player, crossing signals and boarding windows get priority over dispatch records. */
+/* waive: 72 — The full-page mission scrolls below the fold. Chromium measured 25px of bottom padding. */
+.night-dispatch { min-width:0; display:grid; gap:var(--space-md); }
+.night-header, .night-tools { display:flex; align-items:center; flex-wrap:wrap; gap:var(--space-xs); }
+.night-header { justify-content:space-between; }
+.night-header h2 { font-size:clamp(1.4rem,2.9vw,2.45rem); text-wrap:balance; }
+.night-header p { font-size:var(--text-sm); color:var(--color-muted); }
+.night-tools .button { min-height:44px; }
+.night-dispatch .button:active:not(:disabled) { transform:translateY(1px); }
+.night-stage { border:1px solid var(--color-scene-rule); background:var(--color-scene-paper); color:var(--color-scene-ink); border-radius:var(--radius-control); overflow:clip; }
+.night-boardbar, .night-actionbar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--space-xs) var(--space-sm); padding:var(--space-xs) var(--space-sm); }
+.night-boardbar { color:var(--color-scene-muted); font-size:var(--text-sm); font-variant-numeric:tabular-nums; }
+.night-boardbar strong, .night-boardbar time { color:var(--color-scene-ink); font-weight:800; }
+.night-boardbar time { font-size:var(--text-lg); }
+.night-field { position:relative; }
+.night-field canvas { display:block; width:100%; height:auto; aspect-ratio:820/426; }
+.night-field canvas:focus-visible { outline:2px solid var(--color-scene-focus); outline-offset:-3px; }
+.night-cover { position:absolute; inset:0; display:grid; place-items:center; padding:var(--space-xs); background:var(--color-scene-glass); }
+.night-brief { display:grid; gap:var(--space-xs); width:min(365px,95%); align-content:center; padding:clamp(8px,2vw,24px); border:1px solid var(--color-scene-rule); border-radius:var(--radius-control); background:var(--color-scene-paper); }
+.night-brief h3 { color:var(--color-scene-ink); font-size:clamp(1.1rem,2.5vw,2rem); }
+.night-brief p { color:var(--color-scene-muted); font-size:var(--text-sm); }
+.night-brief .button { justify-self:start; }
+.night-fingers { display:none; }
+.night-stage .button-quiet { background:var(--color-scene-glass); border-color:var(--color-scene-muted); color:var(--color-scene-ink); }
+.night-actionbar { min-height:58px; font-size:var(--text-sm); border-block-start:1px solid var(--color-scene-rule); }
+.night-actionbar .button { min-height:44px; }
+.night-actionbar .button:disabled { opacity:.75; }
+.night-actionbar kbd { font:inherit; font-weight:800; color:var(--color-scene-muted); }
+.night-voice { flex-basis:100%; color:var(--color-scene-muted); padding-block-start:var(--space-2xs); }
+.night-voice strong { color:var(--color-scene-ink); }
+.night-announcement { display:flex; flex:1 0 100%; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--space-xs); padding-block-start:var(--space-2xs); border-block-start:1px solid var(--color-scene-rule); }
+.night-announcement p { color:var(--color-scene-muted); }
+.night-live { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--space-md); }
+.night-live h3 { font-size:var(--text-md); margin-block-end:var(--space-2xs); }
+.night-live ul { padding-inline-start:0; list-style:none; }
+.night-live li { display:flex; flex-wrap:wrap; gap:var(--space-2xs) var(--space-xs); align-items:baseline; padding-block:var(--space-xs); border-block-start:1px solid var(--color-rule); color:var(--color-muted); font-size:var(--text-sm); font-variant-numeric:tabular-nums; }
+.night-live strong { color:var(--color-ink); }
+.night-departed strong { text-decoration:line-through; }
+.night-passenger span { flex:1 1 125px; }
+.night-dispatch .round-help { margin-block-start:0; }
+.night-touch { display:none; }
+@media (pointer:coarse), (max-width:48rem) {
+  .night-brief .night-keys { display:none; }
+  .night-brief .night-fingers { display:block; }
+  .night-touch { display:grid; grid-template-areas:'. up .' 'left down right'; grid-template-columns:repeat(3,44px); justify-content:center; gap:var(--space-2xs); touch-action:none; }
+  .night-touch .button { min-height:44px; padding:0; justify-content:center; touch-action:none; }
+  .night-touch [data-dir=up] { grid-area:up; }
+  .night-touch [data-dir=left] { grid-area:left; }
+  .night-touch [data-dir=down] { grid-area:down; }
+  .night-touch [data-dir=right] { grid-area:right; }
+}
+@media (max-width:35rem) {
+  .night-dispatch { gap:var(--space-sm); }
+  .night-tools .button { padding-inline:var(--space-xs); }
+  .night-tools .button[aria-label] span { display:none; }
+  .night-boardbar,.night-actionbar { padding-inline:var(--space-xs); }
+  .night-boardbar { font-size:var(--text-xs); }
+  .night-cover { position:relative; padding:0; background:var(--color-scene-paper); }
+  .night-brief { width:100%; border:0; border-radius:0; padding:var(--space-xs) var(--space-sm) var(--space-sm); }
+  .night-live { grid-template-columns:minmax(0,1fr); gap:var(--space-sm); }
+}

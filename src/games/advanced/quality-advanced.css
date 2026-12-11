@@ -1,0 +1,48 @@
+/* Hallmark: Wordport shell, radio output meters and a marked reconstruction ledger. */
+/* Critique: make loss of support and loss of a possible account visible as they happen. */
+/* Hallmark · waive 72 · measured Wordport mission inset in Chromium · the shared stage retains its approved inset for the broadcast and hearing */
+:root {
+  --quality-radio: #1d3038;
+  --quality-radio-ink: #f7ead8;
+  --quality-radio-line: #7f969d;
+  --quality-clean: #ade4cb;
+  --quality-warning: #fac0a9;
+  --quality-record: #efe0bf;
+  --quality-record-ink: #30241d;
+  --quality-record-line: #927d62;
+  --quality-record-out: #6e4839;
+}
+.signal-editor, .evidence-desk { display: grid; gap: var(--space-sm); min-width: 0; }
+.signal-onair, .evidence-reconstruction { padding: var(--space-sm); border: 1px solid var(--quality-radio-line); border-radius: var(--radius-control); }
+.signal-onair { color: var(--quality-radio-ink); background: var(--quality-radio); }
+.signal-onair > div { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-2xs); }
+.signal-onair > div span { margin-inline-start: auto; font-size: var(--text-sm); }
+.signal-onair ul, .evidence-reconstruction ul { margin: var(--space-xs) 0 0; padding: 0; list-style: none; }
+.signal-onair li, .evidence-reconstruction li { display: grid; gap: var(--space-2xs); border-block-start: 1px solid var(--quality-radio-line); padding: var(--space-xs) 0; }
+.signal-onair li > span, .signal-onair small { font-size: var(--text-sm); }
+.signal-onair li[data-live=true] { color: var(--quality-clean); }
+.signal-onair li[data-risk][data-live=true] { color: var(--quality-warning); }
+.signal-onair progress { width: min(250px,100%); height: 10px; accent-color: var(--quality-clean); }
+.signal-onair [data-risk] progress { accent-color: var(--quality-warning); }
+.signal-links h3, .hearing-rulings h3, .evidence-archive h3 { margin: 0 0 var(--space-2xs); }
+.signal-links ol { list-style: none; margin: 0; padding: 0; }
+.signal-links li, .signal-sources > div, .evidence-archive > div, .hearing-rulings > div {
+  display: grid; gap: var(--space-2xs); align-items: start; border-block-start: 1px solid var(--color-rule); padding-block: var(--space-xs);
+}
+.signal-links li > strong { font-size: var(--text-sm); color: var(--color-muted); }
+.signal-links [data-cut=true] > strong { text-decoration: line-through; }
+.signal-links [data-cut=true] > p { color: var(--color-muted); }
+.signal-links .port-control, .signal-sources .port-control, .evidence-archive .port-control, .hearing-rulings .port-control, .signal-editor > .button { justify-self: start; }
+.signal-sources .port-control { flex-direction: row; align-items: center; }
+.evidence-reconstruction { background: var(--quality-record); color: var(--quality-record-ink); border-color: var(--quality-record-line); }
+.evidence-reconstruction > strong svg, .evidence-archive h3 svg { display: inline; vertical-align: middle; }
+.evidence-reconstruction li { grid-template-columns: minmax(0,1fr) auto; border-color: var(--quality-record-line); align-items: baseline; }
+.evidence-reconstruction small { font-weight: 700; text-align: end; }
+.evidence-reconstruction [data-possible=false] { color: var(--quality-record-out); animation: foundrecord .25s ease-out; }
+@keyframes foundrecord { from { opacity: .55; transform: translateX(2px); } to { opacity: 1; transform: none; } }
+.evidence-reconstruction [data-possible=false] span { text-decoration: line-through; }
+.evidence-desk .port-control:active:not(:disabled), .signal-editor .port-control:active:not(:disabled) { transform: translateY(1px); }
+@media (prefers-reduced-motion: reduce) {
+  .evidence-desk button, .signal-editor button { transition: none; }
+  .evidence-reconstruction [data-possible=false] { animation: none; }
+}

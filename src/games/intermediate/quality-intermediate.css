@@ -1,0 +1,68 @@
+/* Hallmark: Wordport shell, moving work orders and a coastal route chart. */
+/* Critique: show the world state that makes a command or road useful. */
+/* Hallmark · waive 72 · measured Wordport mission inset in Chromium · the shared stage retains its approved padding around both instruments */
+:root {
+  --quality-shop: #232f35;
+  --quality-shop-bed: #344347;
+  --quality-metal: #a6b9b8;
+  --quality-work: #f4c785;
+  --quality-text: #f9eee0;
+  --quality-coast: #182e32;
+  --quality-water: #244653;
+  --quality-path: #82999b;
+  --quality-open: #a5dec1;
+  --quality-closed: #ed9e8c;
+}
+.workshop-board, .manifest-board { min-width: 0; display: grid; gap: var(--space-sm); }
+.workshop-machine, .manifest-map {
+  border: 1px solid var(--quality-path);
+  border-radius: var(--radius-control);
+  color: var(--quality-text);
+  overflow: clip;
+}
+.workshop-machine { background: var(--quality-shop); padding: var(--space-sm); }
+.workshop-clock, .manifest-position, .manifest-counters strong {
+  display: inline-flex; align-items: center; gap: var(--space-2xs); font-variant-numeric: tabular-nums;
+}
+.workshop-benches {
+  display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: var(--space-xs); margin-block-start: var(--space-xs);
+}
+.workshop-bench {
+  display: grid; align-content: start; min-width: 0; gap: var(--space-2xs); padding: var(--space-xs);
+  background: var(--quality-shop-bed); border-block-start: 2px solid var(--quality-metal); min-height: 90px;
+}
+.workshop-bench > span { font-size: var(--text-sm); }
+.workshop-bench progress { width: 100%; accent-color: var(--quality-work); }
+.workshop-bench strong:has(svg) { animation: workbeat .2s ease-out; }
+@keyframes workbeat { from { transform: translateY(2px); opacity: .55; } to { transform: none; opacity: 1; } }
+.workshop-orders { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(160px,100%),1fr)); gap: var(--space-2xs); }
+.workshop-orders .port-control { justify-content: center; }
+.workshop-command { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(148px,100%),1fr)); gap: var(--space-xs); }
+.workshop-command p { margin-block-start: var(--space-2xs); color: var(--color-muted); font-size: var(--text-sm); }
+.workshop-board > button { justify-self: start; }
+.workshop-board > button svg, .workshop-bench strong svg { display: inline; vertical-align: middle; }
+.manifest-counters { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-xs); }
+.manifest-map { background: var(--quality-coast); }
+.manifest-map svg { display: block; width: 100%; height: clamp(172px,35vw,245px); }
+.manifest-map .manifest-water { fill: var(--quality-water); }
+.manifest-map line { stroke: var(--quality-path); stroke-width: 2; stroke-dasharray: 4 4; }
+.manifest-map line[data-safe=true] { stroke: var(--quality-open); stroke-dasharray: none; }
+.manifest-map line[data-closed=true] { stroke: var(--quality-closed); stroke-dasharray: 2 6; }
+.manifest-map circle { fill: var(--quality-coast); stroke: var(--quality-path); stroke-width: 2; }
+.manifest-map g[data-delivered=true] circle { fill: var(--quality-open); }
+.manifest-map g[data-current=true] circle { stroke: var(--quality-work); stroke-width: 4; animation: roadarrival .25s ease-out; transform-box: fill-box; transform-origin: center; }
+@keyframes roadarrival { from { transform: scale(.72); opacity: .55; } to { transform: none; opacity: 1; } }
+.manifest-map text { fill: var(--quality-text); text-anchor: middle; font-size: 13px; }
+.manifest-position { padding: 0 var(--space-sm) var(--space-xs); }
+.manifest-orders { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: var(--space-xs); }
+.manifest-orders > div { padding-block-start: var(--space-xs); border-block-start: 1px solid var(--color-rule); }
+.manifest-orders strong svg { vertical-align: middle; }
+.manifest-orders p, .manifest-choices small { color: var(--color-muted); font-size: var(--text-sm); }
+.manifest-choices h3 { margin: 0 0 var(--space-xs); }
+.manifest-choices > div { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-xs); padding: var(--space-2xs) 0; border-block-start: 1px solid var(--color-rule); }
+.manifest-choices small { display: block; }
+.manifest-choices .port-control:active:not(:disabled), .workshop-board .port-control:active:not(:disabled) { transform: translateY(1px); }
+@media (prefers-reduced-motion: reduce) {
+  .workshop-board button, .manifest-board button { transition: none; }
+  .workshop-bench strong:has(svg), .manifest-map g[data-current=true] circle { animation: none; }
+}

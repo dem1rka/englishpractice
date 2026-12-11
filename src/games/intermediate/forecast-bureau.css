@@ -1,0 +1,110 @@
+/* Hallmark: Wordport shell, concrete floodworks cross-section, locked typography. */
+/* Critique: rank the forecast and working levels above the policy editor. */
+/* Hallmark · waive 72 · measured 25px after the mission content · the Forecast Bureau stage uses the existing shared Wordport gutter */
+:root {
+  --flood-sky: #142529;
+  --flood-earth: #3a423e;
+  --flood-wall: #b1b6a9;
+  --flood-water: #61c5d1;
+  --flood-reserve: #a4c886;
+  --flood-sea: #468296;
+  --flood-flow: #ffcc83;
+  --flood-warning: #ef9f8d;
+  --flood-paper: #f7f0df;
+}
+.floodworks-board {
+  display: grid;
+  gap: var(--space-sm);
+}
+.floodworks {
+  overflow: clip;
+  background: var(--flood-sky);
+  color: var(--flood-paper);
+  border: 1px solid var(--flood-wall);
+  border-radius: var(--radius-control);
+}
+.floodworks-readings, .floodworks-labels {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-2xs) var(--space-sm);
+  padding: var(--space-xs) var(--space-sm);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+.floodworks-readings svg { vertical-align: middle; }
+.floodworks-plant > svg { display: block; width: 100%; height: clamp(110px, 29vw, 204px); }
+.floodworks-earth { fill: var(--flood-earth); }
+.floodworks-walls { stroke: var(--flood-wall); stroke-width: 2; fill: none; }
+.floodworks-limit { stroke: var(--flood-paper); stroke-dasharray: 4 6; stroke-width: 1.5; }
+.floodworks-pipe { fill: none; stroke: var(--flood-wall); stroke-width: 3; opacity: .55; }
+.floodworks-valve { fill: var(--flood-sky); stroke: var(--flood-wall); stroke-width: 2; }
+.apron-water { fill: var(--flood-water); }
+.basin-water { fill: var(--flood-reserve); }
+.sea-water { fill: var(--flood-sea); }
+.floodworks-plant[data-flooded=true] .apron-water { fill: var(--flood-warning); }
+.floodworks-plant[data-operation=divert] .divert-pipe,
+.floodworks-plant[data-operation=pump] .pump-pipe,
+.floodworks-plant[data-operation=release] .release-pipe {
+  stroke: var(--flood-flow);
+  stroke-width: 5;
+  opacity: 1;
+  animation: flood-route .35s ease-out both;
+}
+@keyframes flood-route {
+  from { opacity: .38; }
+  to { opacity: 1; }
+}
+.floodworks-labels { background: var(--flood-earth); }
+.floodworks-forecast {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs);
+  margin: 0;
+  padding: var(--space-xs) var(--space-sm);
+  list-style: none;
+}
+.floodworks-forecast li {
+  flex: 1 0 58px;
+  display: grid;
+  padding: var(--space-2xs);
+  font-size: var(--text-xs);
+  border-block-end: 2px solid var(--flood-wall);
+}
+.floodworks-forecast li[aria-current=step] { border-color: var(--flood-flow); color: var(--flood-flow); }
+.floodworks-forecast li[data-past=true] { border-block-end-style: dotted; }
+.floodworks-forecast svg { vertical-align: middle; }
+.floodworks-key { padding: 0 var(--space-sm) var(--space-xs); font-size: var(--text-xs); }
+.floodworks-toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-xs); }
+.floodworks-toolbar .port-control { flex-direction: row; flex-wrap: wrap; align-items: center; padding-block: var(--space-2xs); }
+.floodworks-rules h3 { margin: 0; }
+.floodworks-rules > p { font-size: var(--text-sm); color: var(--color-muted); }
+.floodworks-rules ol { list-style: none; padding: 0; margin: var(--space-xs) 0 0; }
+.floodworks-rules li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: var(--space-xs);
+  padding: var(--space-xs) 0;
+  border-block-start: 1px solid var(--color-rule);
+}
+.floodworks-rules li[data-fired=true] label > span { color: var(--color-accent); }
+.floodworks-rules li > p { grid-column: 1 / -1; font-size: var(--text-sm); color: var(--color-muted); }
+.floodworks-rules label { display: grid; min-width: 0; gap: var(--space-2xs); font-weight: 700; }
+.floodworks-rules select {
+  max-width: 100%;
+  width: 100%;
+  min-height: 46px;
+  padding-inline: var(--space-xs);
+  border: 1px solid var(--color-control-rule);
+  border-radius: var(--radius-control);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font: inherit;
+  font-size: var(--text-sm);
+}
+.floodworks-rules select:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.floodworks-log ol, .floodworks-log ul { padding-inline-start: var(--space-md); }
+@media (prefers-reduced-motion: reduce) {
+  .floodworks-plant .floodworks-pipe { animation: none; }
+}

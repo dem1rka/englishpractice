@@ -1,0 +1,38 @@
+[
+ {
+  "date": "2026-12-10",
+  "mode": "build",
+  "shape": "Catalogue",
+  "theme": "Arcade",
+  "axes": "dark/pixel/chromatic-ember",
+  "hero": "Banner",
+  "nav": "slab",
+  "footer": "colophon",
+  "imagery": "original Wordport game key art",
+  "photos": [],
+  "entry": "Beacon image opens Signal Tower; search and level filters open the game library",
+  "fingerprint": [
+   "catalogue",
+   "banner",
+   "slab",
+   "colophon",
+   "game key art",
+   "tier filters"
+  ],
+  "sections": [
+   "Playable beacon feature",
+   "Game library",
+   "Level guide",
+   "Colophon"
+  ],
+  "signature": "A photographed-style harbour beacon serves as the entrance to the listening mission",
+  "waived": [],
+  "modes": "light+dark",
+  "reviews": "in-thread",
+  "prompt": "Build 24 original English-learning games as a responsive React site with eight games per band and light and dark modes.",
+  "artBriefs": [
+   "ImageGen key art: a tactile miniature cliffside harbour at dusk with a lit amber radio beacon, no text.",
+   "ImageGen cover atlas: nine tactile tabletop scenes of the station, market, detective desk, house, workshop, docks, weather station, printworks and observatory, no text."
+  ]
+ }
+]

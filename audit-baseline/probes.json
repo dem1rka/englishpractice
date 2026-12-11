@@ -1,0 +1,56 @@
+{
+  "argumentAlternate": {
+    "order": [
+      3,
+      1,
+      2,
+      0
+    ],
+    "feedback": "Try again\n\nThe broadcast loses its thread. Check what each referring phrase points back to."
+  },
+  "argumentCanonical": {
+    "order": [
+      1,
+      3,
+      2,
+      0
+    ],
+    "feedback": "Argument transmitted\n\nThe survey identifies the eastern end. The next line gives the budget problem, then “instead of” introduces a cheaper alternative. The final line explains its benefit."
+  },
+  "tunnelInitial": {
+    "selected": "Left",
+    "rideEnabled": true
+  },
+  "tunnelNoChoiceFeedback": "Checkpoint cleared\n\n“Left” is the irregular past of “leave”. The ferry left at nine.",
+  "wildlifeBefore": "3 questions left",
+  "wildlifeAnswer": "Yes",
+  "wildlifeSubmitEnabled": true,
+  "wildlifeWeakEvidence": "Animal identified\n\nThe animal was a duck. It has feathers and webbed feet. “Does it have …?” uses the base form “have”.",
+  "revealTrophy": "Completed. Best score 0.",
+  "unplayedTrophyCount": 0,
+  "visualShell": {
+    "hero": {
+      "#hero-title": {
+        "top": 198.5,
+        "bottom": 336.90625
+      },
+      ".hero-copy p": {
+        "top": 360.90625,
+        "bottom": 420.28125
+      },
+      ".hero-actions a": {
+        "top": 444.28125,
+        "bottom": 492.28125
+      }
+    },
+    "firstKeyboardFocus": "Skip to content",
+    "skipTarget": "main",
+    "guideFocus": "guide-heading",
+    "normalMotion": "0.12s",
+    "reducedMotion": "1e-05s",
+    "surprise": "game/lost-and-found",
+    "returnHash": "library",
+    "catalogue800": "364px 364px",
+    "catalogue390": "358px"
+  }
+}
